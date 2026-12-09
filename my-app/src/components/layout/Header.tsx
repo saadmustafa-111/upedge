@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Menu, MessageCircle, MapPin } from "lucide-react";
+import { Menu, MessageCircle, MapPin, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -203,15 +203,20 @@ export function Header() {
                         handleScrollToContact(e);
                         setMobileMenuOpen(false);
                       }}
-                      className="w-full rounded-xl border-0 font-semibold cursor-pointer"
-                      style={{ backgroundColor: "var(--luxe-gold)", color: "#09090b" }}
+                      className="group w-full rounded-full border-0 font-semibold cursor-pointer transition-all duration-300 active:scale-[0.98]"
+                      style={{
+                        backgroundColor: "var(--luxe-gold)",
+                        color: "#09090b",
+                        boxShadow: "0 10px 24px -8px rgba(201,162,74,0.55)",
+                      }}
                       size="lg"
                     >
                       Request Site Survey
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </Button>
                     <Button
                       variant="outline"
-                      className="w-full rounded-xl border-2 bg-transparent font-medium cursor-pointer hover:bg-transparent"
+                      className="w-full rounded-full border-2 bg-transparent font-medium cursor-pointer transition-all duration-300 hover:bg-[var(--luxe-gold-soft)] active:scale-[0.98]"
                       style={{ borderColor: "var(--luxe-gold)", color: "var(--luxe-gold)" }}
                       size="lg"
                       asChild
