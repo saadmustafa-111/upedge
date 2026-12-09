@@ -7,6 +7,7 @@ interface ScrollLinkProps {
   to: string;
   children: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
   onClick?: () => void;
 }
 
@@ -14,6 +15,7 @@ export function ScrollLink({
   to,
   children,
   className,
+  style,
   onClick,
 }: ScrollLinkProps) {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -36,7 +38,7 @@ export function ScrollLink({
   };
 
   return (
-    <a href={`#${to}`} onClick={handleClick} className={className}>
+    <a href={`#${to}`} onClick={handleClick} className={className} style={style}>
       {children}
     </a>
   );
