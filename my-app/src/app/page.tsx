@@ -14,13 +14,13 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 
 export const metadata: Metadata = {
-  title: "UpEdge Technologies | Security, CCTV & Networking Solutions in Pakistan",
+  title: "UpEdge Technologies | Security, CCTV & Software Solutions in Pakistan",
   description:
-    "Leading provider of Security & Surveillance (CCTV), Networking Solutions, Access Control, and digital systems in Pakistan. Professional security cameras installer in Abbottabad, Islamabad, Lahore, Karachi & major cities. Expert installation, maintenance, and 24/7 support for homes and businesses.",
+    "Leading provider of Security & Surveillance (CCTV), Software Solutions, Access Control, and digital systems in Pakistan. Professional security cameras installer in Abbottabad, Islamabad, Lahore, Karachi & major cities. Expert installation, maintenance, and 24/7 support for homes and businesses.",
   openGraph: {
-    title: "UpEdge Technologies | Security, CCTV & Networking Solutions in Pakistan",
+    title: "UpEdge Technologies | Security, CCTV & Software Solutions in Pakistan",
     description:
-      "Professional security cameras installer in Abbottabad, Islamabad, Lahore & across Pakistan. Leading provider of CCTV, Networking Solutions, Access Control, and digital systems.",
+      "Professional security cameras installer in Abbottabad, Islamabad, Lahore & across Pakistan. Leading provider of CCTV, Software Solutions, Access Control, and digital systems.",
     url: "https://upedgetechnologies.shop",
     type: "website",
   },

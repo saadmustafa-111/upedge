@@ -2,7 +2,6 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { MobileSlider } from "@/components/shared/MobileSlider";
 
@@ -13,7 +12,7 @@ const teamMembers = [
     role: "Founder, Head of Security Solutions",
     image: "/team/Umair.jpeg",
     imageFit: "object-cover object-top",
-    bio: "With 15 years of hands-on experience in CCTV sales, overseas-grade system planning, installation supervision, and quality assurance, Umair leads UpEdge's security work end-to-end. He focuses on clean execution, correct coverage planning, and long-term reliability from small homes to complex commercial sites.",
+    bio: "15 years in CCTV sales, system planning, installation supervision, and quality assurance — leading UpEdge's security work end-to-end.",
     expertise: ["CCTV Planning", "Installation QA", "Project Delivery"],
   },
   {
@@ -22,7 +21,7 @@ const teamMembers = [
     role: "Co-Founder, Networking Consultant (Remote)",
     image: "/team/avatar-placeholder.svg",
     imageFit: "object-contain p-8",
-    bio: "A Computer Systems Engineer (UET Peshawar) with 10 years of experience in networking, IT infrastructure, and system integration. Rameez supports projects with remote consultancy and architecture design ensuring stable connectivity across CCTV, biometric, and digital systems.",
+    bio: "Computer Systems Engineer (UET Peshawar) with 10 years in networking and IT infrastructure, ensuring stable connectivity across every system.",
     expertise: ["Network Architecture", "Infrastructure", "System Integration"],
   },
   {
@@ -31,8 +30,17 @@ const teamMembers = [
     role: "Lead Software & Digital Solutions Engineer",
     image: "/team/saad.jpeg",
     imageFit: "object-cover object-center",
-    bio: "A Software Engineering graduate leading UpEdge's software development, automation, and integrations. Saad builds business-focused systems: websites, POS, eCommerce, and dashboards so clients get a complete solution with secure infrastructure and digital operations.",
+    bio: "Lead software engineer driving development, automation, and integrations — websites, POS, eCommerce, and dashboards.",
     expertise: ["Software Systems", "Automation", "Integrations"],
+  },
+  {
+    id: 4,
+    name: "Mubarak Ali",
+    role: "Full Stack Engineer",
+    image: "/team/Mubarak.png",
+    imageFit: "object-cover object-top",
+    bio: "Builds and ships end-to-end web applications — from robust backend APIs to polished, responsive front-end interfaces for UpEdge's clients.",
+    expertise: ["Full-Stack Development", "API Integrations", "Web Apps"],
   },
 ];
 
@@ -44,90 +52,61 @@ function TeamCard({
   mobile?: boolean;
 }) {
   return (
-    <div
-      className={cn(
-        "relative flex h-full flex-col overflow-hidden border border-zinc-200 bg-white text-zinc-950 shadow-[0_16px_32px_rgba(18,18,18,0.06)] transition-all duration-300 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:shadow-[0_16px_32px_rgba(0,0,0,0.2)]",
-        mobile
-          ? "rounded-tl-[2.25rem] rounded-tr-[1.25rem] rounded-bl-[1.25rem] rounded-br-[2.25rem]"
-          : "rounded-tl-[2.25rem] rounded-tr-[1.25rem] rounded-bl-[1.25rem] rounded-br-[2.25rem]",
-        "group-hover:-translate-y-1 group-hover:border-zinc-300 dark:group-hover:border-zinc-700"
-      )}
-    >
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-all duration-300 hover:-translate-y-1 dark:border-[var(--luxe-navy-border)] dark:bg-[var(--luxe-navy-light)]">
       <div
-        className={cn(
-          "relative w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900",
-          mobile
-            ? "aspect-[5/4]"
-            : "aspect-[5/4]"
-        )}
-      >
+        className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{ background: "radial-gradient(circle at 85% 0%, var(--luxe-gold-soft), transparent 55%)" }}
+      />
+
+      <div className="relative w-full overflow-hidden bg-zinc-100 aspect-[4/5] dark:bg-[var(--luxe-navy)]">
         <Image
           src={member.image}
           alt={member.name}
           fill
           className={cn(
-            "transition-transform duration-300 group-hover:scale-[1.03]",
+            "transition-transform duration-500 group-hover:scale-[1.04]",
             member.image.includes("avatar-placeholder")
               ? "object-contain p-8 text-zinc-300 dark:text-zinc-700"
               : member.imageFit
           )}
-          sizes={mobile ? "(max-width: 768px) 88vw, 420px" : "(max-width: 1024px) 50vw, 33vw"}
+          sizes={mobile ? "(max-width: 768px) 88vw, 420px" : "(max-width: 1024px) 50vw, 25vw"}
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: "linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 45%)" }}
+        />
+        <span
+          className="absolute bottom-0 left-0 h-[3px] w-10 transition-all duration-500 group-hover:w-full"
+          style={{ backgroundColor: "var(--luxe-gold)" }}
         />
       </div>
 
-      <div
-        className={cn(
-          "flex flex-1 flex-col",
-          mobile ? "px-5 py-5" : "px-7 py-7 lg:px-8 lg:py-8"
-        )}
-      >
-        <div className="flex flex-1 flex-col">
-          <p
-            className={cn(
-              "max-w-[20rem] text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-400",
-              mobile ? "min-h-[2.25rem]" : "min-h-[2.5rem]"
-            )}
-          >
-            {member.role}
-          </p>
+      <div className={cn("relative flex flex-1 flex-col", mobile ? "px-5 py-5" : "px-5 py-6 lg:px-6 lg:py-7")}>
+        <p
+          className="text-[0.68rem] font-semibold uppercase leading-snug tracking-[0.14em]"
+          style={{ color: "var(--luxe-gold)" }}
+        >
+          {member.role}
+        </p>
 
-          <h3
-            className={cn(
-              "mt-2 font-bold text-zinc-950 dark:text-white",
-              mobile ? "text-[1.4rem]" : "text-[1.55rem] lg:text-[1.7rem]"
-            )}
-          >
-            {member.name}
-          </h3>
+        <h3 className={cn("font-heading mt-2 text-zinc-950 dark:text-white", mobile ? "text-xl" : "text-xl lg:text-2xl")}>
+          {member.name}
+        </h3>
 
-          <p
-            className={cn(
-              "mt-4 flex-grow leading-relaxed text-zinc-700 dark:text-zinc-300",
-              mobile ? "text-sm" : "text-sm"
-            )}
-          >
-            {member.bio}
-          </p>
+        <p className="mt-3 flex-grow text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+          {member.bio}
+        </p>
 
-          <div
-            className={cn(
-              "mt-auto flex flex-wrap pt-5",
-              mobile ? "gap-1.5" : "gap-2"
-            )}
-          >
-            {member.expertise.map((skill, idx) => (
-              <Badge
-                key={idx}
-                variant="secondary"
-                className={cn(
-                  "rounded-full border-0 bg-zinc-100 font-medium text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300",
-                  mobile ? "px-2.5 py-1 text-[10px]" : "px-3 py-1.5 text-xs"
-                )}
-              >
-                {skill}
-              </Badge>
-            ))}
-          </div>
+        <div className="mt-5 flex flex-wrap gap-1.5 border-t border-zinc-200 pt-4 dark:border-[var(--luxe-navy-border)]">
+          {member.expertise.map((skill, idx) => (
+            <span
+              key={idx}
+              className="rounded-full border px-2.5 py-1 text-[10px] font-medium text-zinc-700 dark:text-zinc-300"
+              style={{ borderColor: "rgba(201,162,74,0.3)", backgroundColor: "var(--luxe-gold-soft)" }}
+            >
+              {skill}
+            </span>
+          ))}
         </div>
       </div>
     </div>
@@ -150,7 +129,13 @@ export function Team() {
           transition={{ duration: shouldReduceMotion ? 0.3 : 0.6 }}
           className="mx-auto mb-12 max-w-3xl text-center sm:mb-16"
         >
-          <h2 className="mb-4 text-3xl font-bold tracking-tight sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl">
+          <span
+            className="mb-3 inline-block text-[11px] font-semibold uppercase tracking-[0.28em]"
+            style={{ color: "var(--luxe-gold)" }}
+          >
+            The People Behind UpEdge
+          </span>
+          <h2 className="font-heading mb-4 text-3xl tracking-tight sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl">
             <span className="text-zinc-950 dark:text-white">Meet the Team</span>
           </h2>
           <p className="text-base leading-relaxed text-zinc-700 dark:text-zinc-200 sm:text-lg md:text-xl">
@@ -158,7 +143,7 @@ export function Team() {
           </p>
         </motion.div>
 
-        <div className="mx-auto hidden max-w-7xl items-stretch gap-6 md:grid md:grid-cols-2 xl:grid-cols-3 lg:gap-8">
+        <div className="mx-auto hidden max-w-7xl items-stretch gap-6 md:grid md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {teamMembers.map((member, index) => (
             <motion.div
               key={member.id}
@@ -169,8 +154,7 @@ export function Team() {
                 duration: shouldReduceMotion ? 0.3 : 0.6,
                 delay: shouldReduceMotion ? 0 : index * 0.1,
               }}
-              whileHover={shouldReduceMotion ? {} : { y: -4 }}
-              className="group h-full"
+              className="h-full"
             >
               <TeamCard member={member} />
             </motion.div>
@@ -189,7 +173,7 @@ export function Team() {
                   duration: shouldReduceMotion ? 0.3 : 0.6,
                   delay: shouldReduceMotion ? 0 : index * 0.1,
                 }}
-                className="group h-full px-1"
+                className="h-full px-1"
               >
                 <TeamCard member={member} mobile />
               </motion.div>

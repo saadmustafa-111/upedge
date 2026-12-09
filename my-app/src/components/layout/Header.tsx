@@ -82,23 +82,27 @@ export function Header() {
               <div className="min-w-0 flex flex-col gap-0.5">
                 <span
                   className={cn(
-                    "truncate font-semibold leading-none tracking-tight text-zinc-900 transition-all duration-500 dark:text-zinc-100",
+                    "font-heading truncate leading-none tracking-tight text-zinc-900 transition-all duration-500 dark:text-zinc-100",
                     isScrolled
-                      ? "max-w-[11rem] text-[0.82rem] min-[380px]:max-w-[12.5rem] min-[380px]:text-[0.84rem] sm:max-w-[13rem] sm:text-[0.95rem] md:max-w-none md:text-[0.95rem]"
-                      : "max-w-[11.5rem] text-[0.76rem] min-[380px]:max-w-[13rem] min-[380px]:text-[0.78rem] sm:max-w-[13rem] sm:text-[1rem] md:max-w-none md:text-lg lg:text-[1.22rem]"
+                      ? "max-w-[12.5rem] text-[0.8rem] min-[380px]:max-w-[14rem] min-[380px]:text-[0.84rem] sm:max-w-[15rem] sm:text-[1rem] md:max-w-none md:text-[1.05rem]"
+                      : "max-w-[13rem] text-[0.76rem] min-[380px]:max-w-[14.5rem] min-[380px]:text-[0.8rem] sm:max-w-[15rem] sm:text-[1.05rem] md:max-w-none md:text-lg lg:text-[1.3rem]"
                   )}
                 >
                   {SITE_NAME}
                 </span>
+                <span
+                  className="h-px w-6 origin-left scale-x-100 transition-all duration-500 group-hover:w-10"
+                  style={{ backgroundColor: "var(--luxe-gold)" }}
+                />
               </div>
             </ScrollLink>
 
             <nav
               className={cn(
-                "hidden shrink-0 lg:flex items-center gap-0.5 rounded-full transition-all duration-500",
+                "hidden shrink-0 lg:flex items-center gap-0.5 rounded-full border transition-all duration-500",
                 isScrolled
-                  ? "border border-zinc-200 bg-white shadow-[0_10px_30px_rgba(18,18,18,0.06)] dark:border-zinc-800 dark:bg-black dark:shadow-[0_10px_30px_rgba(0,0,0,0.2)]"
-                  : "bg-white/95 shadow-none dark:bg-black/95",
+                  ? "border-zinc-200 bg-white shadow-[0_10px_30px_rgba(18,18,18,0.06)] dark:border-[var(--luxe-navy-border)] dark:bg-[var(--luxe-navy)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.3)]"
+                  : "border-transparent bg-white/95 shadow-none dark:border-[var(--luxe-navy-border)] dark:bg-[var(--luxe-navy)]/95",
                 isScrolled ? "px-1.5 py-1.5" : "px-2 py-2"
               )}
             >
@@ -109,15 +113,15 @@ export function Header() {
                   className={cn(
                     "relative rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-all duration-300 cursor-pointer whitespace-nowrap focus-ring",
                     isScrolled ? "md:px-3 md:py-2" : "md:px-3.5 md:py-2.5",
-                    "hover:text-black dark:hover:text-white",
                     activeSection === item.id
-                      ? isScrolled
-                        ? "bg-zinc-100 text-zinc-950 shadow-[0_2px_8px_rgba(18,18,18,0.05)] dark:bg-zinc-900 dark:text-white"
-                        : "text-zinc-900 dark:text-zinc-100"
-                      : isScrolled
-                        ? "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-900"
-                        : "text-zinc-700 dark:text-zinc-200"
+                      ? "text-zinc-950 dark:text-white"
+                      : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
                   )}
+                  style={
+                    activeSection === item.id
+                      ? { backgroundColor: "var(--luxe-gold-soft)" }
+                      : undefined
+                  }
                 >
                   {item.label}
                 </ScrollLink>
@@ -130,10 +134,10 @@ export function Header() {
               <Button
                 onClick={handleScrollToContact}
                 className={cn(
-                  "flex items-center gap-2 rounded-full font-semibold whitespace-nowrap cursor-pointer",
-                  "bg-primary text-primary-foreground transition-all duration-300",
+                  "flex items-center gap-2 rounded-full border-0 font-semibold whitespace-nowrap cursor-pointer transition-all duration-300",
                   isScrolled ? "text-sm px-4 h-10" : "text-sm px-6 h-12"
                 )}
+                style={{ backgroundColor: "var(--luxe-gold)", color: "#09090b" }}
               >
                 <span>Request Site Survey</span>
               </Button>
@@ -147,7 +151,7 @@ export function Header() {
                     variant="ghost"
                     size="icon"
                     className={cn(
-                      "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-900 shadow-[0_8px_20px_rgba(18,18,18,0.06)] cursor-pointer transition-all hover:bg-zinc-100 dark:border-zinc-800 dark:bg-black dark:text-zinc-100 dark:hover:bg-zinc-900",
+                      "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-900 shadow-[0_8px_20px_rgba(18,18,18,0.06)] cursor-pointer transition-all hover:bg-zinc-100 dark:border-[var(--luxe-navy-border)] dark:bg-[var(--luxe-navy)] dark:text-zinc-100 dark:hover:bg-[var(--luxe-navy-light)]",
                       isScrolled && "shadow-[0_10px_24px_rgba(18,18,18,0.08)]"
                     )}
                   >
@@ -157,14 +161,14 @@ export function Header() {
                 </SheetTrigger>
                 <SheetContent
                   side="right"
-                  className="w-[300px] border-border bg-card pt-20 sm:w-[380px]"
+                  className="w-[300px] border-border bg-card pt-20 sm:w-[380px] dark:bg-[var(--luxe-navy)]"
                 >
                   <SheetHeader className="mb-6">
                     <SheetTitle className="flex items-center gap-3">
                       <div className="relative h-10 w-10 shrink-0">
                         <Image src="/logo-mark-transparent.png" alt="Upedge Technologies" fill className="object-contain" />
                       </div>
-                      <span className="text-lg font-bold whitespace-nowrap">{SITE_NAME}</span>
+                      <span className="font-heading text-lg whitespace-nowrap">{SITE_NAME}</span>
                     </SheetTitle>
                   </SheetHeader>
 
@@ -177,16 +181,21 @@ export function Header() {
                         className={cn(
                           "px-4 py-3 rounded-xl text-sm font-medium transition-all cursor-pointer focus-ring",
                           activeSection === item.id
-                            ? "bg-zinc-100 text-zinc-950 dark:bg-zinc-900 dark:text-white"
+                            ? "text-zinc-950 dark:text-white"
                             : "text-zinc-900 hover:bg-muted dark:text-zinc-100"
                         )}
+                        style={
+                          activeSection === item.id
+                            ? { backgroundColor: "var(--luxe-gold-soft)" }
+                            : undefined
+                        }
                       >
                         {item.label}
                       </ScrollLink>
                     ))}
                   </nav>
 
-                  <Separator className="my-6" />
+                  <Separator className="my-6 dark:bg-[var(--luxe-navy-border)]" />
 
                   <div className="space-y-3">
                     <Button
@@ -194,12 +203,19 @@ export function Header() {
                         handleScrollToContact(e);
                         setMobileMenuOpen(false);
                       }}
-                      className="w-full rounded-xl bg-primary text-primary-foreground font-semibold cursor-pointer"
+                      className="w-full rounded-xl border-0 font-semibold cursor-pointer"
+                      style={{ backgroundColor: "var(--luxe-gold)", color: "#09090b" }}
                       size="lg"
                     >
                       Request Site Survey
                     </Button>
-                    <Button variant="outline" className="w-full rounded-xl font-medium cursor-pointer" size="lg" asChild>
+                    <Button
+                      variant="outline"
+                      className="w-full rounded-xl border-2 bg-transparent font-medium cursor-pointer hover:bg-transparent"
+                      style={{ borderColor: "var(--luxe-gold)", color: "var(--luxe-gold)" }}
+                      size="lg"
+                      asChild
+                    >
                       <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="cursor-pointer">
                         <MessageCircle className="h-4 w-4 mr-2" />
                         WhatsApp for Quick Quote
@@ -207,9 +223,9 @@ export function Header() {
                     </Button>
                   </div>
 
-                  <div className="mt-6 rounded-xl border border-border bg-muted/40 p-4">
+                  <div className="mt-6 rounded-xl border border-border bg-muted/40 p-4 dark:border-[var(--luxe-navy-border)] dark:bg-[var(--luxe-navy-light)]">
                     <div className="flex items-center gap-2 mb-2">
-                      <MapPin className="h-4 w-4 text-zinc-800 dark:text-zinc-200" />
+                      <MapPin className="h-4 w-4" style={{ color: "var(--luxe-gold)" }} />
                       <span className="text-sm font-semibold">Service Areas</span>
                     </div>
                     <p className="text-xs text-zinc-500 dark:text-zinc-400">{SERVICE_AREAS.join(" • ")}</p>

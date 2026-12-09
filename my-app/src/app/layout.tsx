@@ -1,40 +1,54 @@
 import type { Metadata, Viewport } from "next";
+import { Karla, Cormorant_Garamond } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { StructuredData } from "@/components/StructuredData";
 
+const karla = Karla({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-heading",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://upedgetechnologies.shop"),
   title: {
-    default: "UpEdge Technologies | Security, CCTV & Networking Solutions in Pakistan",
+    default: "UpEdge Technologies | Security, CCTV & Software Solutions in Pakistan",
     template: "%s | UpEdge Technologies",
   },
   description:
-    "UpEdge Technologies provides premium Security & Surveillance (CCTV), Networking Solutions, Access Control, and digital systems across Pakistan. Professional security cameras installer in Abbottabad, Islamabad, Lahore, Rawalpindi, Karachi & major cities. Expert installation, maintenance, and support for homes and businesses.",
+    "UpEdge Technologies provides premium Security & Surveillance (CCTV), Software Solutions, Access Control, and digital systems across Pakistan. Professional security cameras installer in Abbottabad, Islamabad, Lahore, Rawalpindi, Karachi & major cities. Expert installation, maintenance, and support for homes and businesses.",
   keywords: [
     "UpEdge Technologies",
     "upedgetechnologies",
     "CCTV installation Pakistan",
     "security cameras Pakistan",
     "surveillance systems",
-    "networking solutions Pakistan",
+    "software solutions Pakistan",
     "IP cameras",
     "access control systems",
-    "structured cabling",
-    "network security",
+    "POS software",
+    "business management software",
     "security solutions Lahore",
     "CCTV Lahore",
-    "networking Lahore",
+    "software solutions Lahore",
     "security cameras installer Abbottabad",
     "CCTV installation Abbottabad",
-    "networking solutions Abbottabad",
+    "software solutions Abbottabad",
     "security cameras Islamabad",
     "CCTV Islamabad",
     "security cameras Rawalpindi",
     "CCTV Rawalpindi",
     "security cameras Karachi",
-    "networking Karachi",
+    "software solutions Karachi",
     "security cameras Peshawar",
     "CCTV Peshawar",
     "security cameras Faisalabad",
@@ -42,7 +56,7 @@ export const metadata: Metadata = {
     "CCTV camera installation services Pakistan",
     "professional security camera installer",
     "best CCTV company Pakistan",
-    "networking and cabling services Pakistan",
+    "business software services Pakistan",
   ],
   authors: [{ name: "UpEdge Technologies" }],
   creator: "UpEdge Technologies",
@@ -66,23 +80,23 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://upedgetechnologies.shop",
     siteName: "UpEdge Technologies",
-    title: "UpEdge Technologies | Security, CCTV & Networking Solutions in Pakistan",
+    title: "UpEdge Technologies | Security, CCTV & Software Solutions in Pakistan",
     description:
-      "Premium Security & Surveillance (CCTV), Networking Solutions, Access Control, and digital systems in Pakistan. Expert installation, maintenance, and support.",
+      "Premium Security & Surveillance (CCTV), Software Solutions, Access Control, and digital systems in Pakistan. Expert installation, maintenance, and support.",
     images: [
       {
         url: "/upedge.png",
         width: 1200,
         height: 630,
-        alt: "UpEdge Technologies - Security & Networking Solutions",
+        alt: "UpEdge Technologies - Security & Software Solutions",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "UpEdge Technologies | Security, CCTV & Networking Solutions",
+    title: "UpEdge Technologies | Security, CCTV & Software Solutions",
     description:
-      "Premium Security & Surveillance (CCTV), Networking Solutions, Access Control, and digital systems in Pakistan.",
+      "Premium Security & Surveillance (CCTV), Software Solutions, Access Control, and digital systems in Pakistan.",
     images: ["/upedge.png"],
     creator: "@upedgetech",
   },
@@ -137,7 +151,7 @@ export default function RootLayout({
         </Script>
         <StructuredData />
       </head>
-      <body className="antialiased">
+      <body className={`${karla.variable} ${cormorantGaramond.variable} antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

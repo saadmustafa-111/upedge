@@ -1,10 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Star } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Star, Quote } from "lucide-react";
 import { DeckSlider } from "@/components/shared/DeckSlider";
 
 const reviews = [
@@ -69,7 +66,7 @@ const reviews = [
     name: "Ayesha Ahmed",
     role: "Homeowner",
     rating: 5,
-    text: "Very impressed with their networking solutions. Our home office now has seamless connectivity throughout. The team was professional, explained everything clearly, and completed the work without any mess.",
+    text: "Very impressed with their CCTV installation. Our home now has complete coverage and clear remote viewing. The team was professional, explained everything clearly, and completed the work without any mess.",
     offset: 40,
   },
 ];
@@ -91,7 +88,13 @@ export function Testimonials() {
           transition={{ duration: shouldReduceMotion ? 0.3 : 0.6 }}
           className="text-center max-w-3xl mx-auto mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 sm:mb-6">
+          <span
+            className="mb-3 inline-block text-[11px] font-semibold uppercase tracking-[0.28em]"
+            style={{ color: "var(--luxe-gold)" }}
+          >
+            What Clients Say
+          </span>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight mb-4 sm:mb-6">
             <span className="text-zinc-950 dark:text-white">Client Testimonials</span>
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-zinc-700 dark:text-zinc-200 leading-relaxed">
@@ -118,39 +121,46 @@ export function Testimonials() {
               }}
               className="h-full"
             >
-              {/* Premium Card - No Borders */}
-              <div className={cn(
-                "relative h-full p-6 sm:p-8",
-                "rounded-3xl overflow-hidden",
-                "bg-white/90 dark:bg-slate-900/90",
-                "shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)]",
-                "hover:shadow-[0_12px_48px_rgba(18,18,18,0.12)] dark:hover:shadow-[0_12px_48px_rgba(0,0,0,0.24)]",
-                "hover:-translate-y-1",
-                "transition-all duration-500 ease-out"
-              )}>
-                {/* Shimmer effect on view */}
-                {/* Stars */}
-                <div className="flex items-center gap-1 mb-4">
-                  {[...Array(review.rating)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="h-4 w-4 fill-primary text-primary"
-                    />
-                  ))}
-                </div>
+              <div className="group relative h-full overflow-hidden rounded-xl border border-[var(--luxe-navy-border)] bg-[var(--luxe-navy)] p-6 transition-all duration-300 hover:-translate-y-1 sm:p-8">
+                <div
+                  className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-500 group-hover:opacity-100"
+                  style={{ background: "radial-gradient(circle at 85% 0%, var(--luxe-gold-soft), transparent 55%)" }}
+                />
 
-                {/* Quote */}
-                <blockquote className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed mb-6 min-h-[120px]">
-                  "{review.text}"
-                </blockquote>
+                <Quote
+                  className="absolute right-6 top-6 h-10 w-10 opacity-[0.12]"
+                  style={{ color: "var(--luxe-gold)" }}
+                  fill="currentColor"
+                />
 
-                {/* Author */}
-                <div className="mt-auto pt-4 border-t border-border/20 dark:border-slate-700/20">
-                  <div className="font-semibold text-zinc-950 dark:text-white">
-                    {review.name}
+                <div className="relative">
+                  {/* Stars */}
+                  <div className="mb-4 flex items-center gap-1">
+                    {[...Array(review.rating)].map((_, i) => (
+                      <Star
+                        key={i}
+                        className="h-4 w-4"
+                        style={{ color: "var(--luxe-gold)", fill: "var(--luxe-gold)" }}
+                      />
+                    ))}
                   </div>
-                  <div className="text-sm text-zinc-500 dark:text-zinc-400">
-                    {review.role}
+
+                  {/* Quote */}
+                  <blockquote className="mb-6 min-h-[120px] text-sm leading-relaxed text-zinc-300 sm:text-base">
+                    &ldquo;{review.text}&rdquo;
+                  </blockquote>
+
+                  {/* Author */}
+                  <div
+                    className="mt-auto pt-4"
+                    style={{ borderTop: "1px solid var(--luxe-navy-border)" }}
+                  >
+                    <div className="font-semibold text-white">
+                      {review.name}
+                    </div>
+                    <div className="text-sm" style={{ color: "var(--luxe-gold)" }}>
+                      {review.role}
+                    </div>
                   </div>
                 </div>
               </div>

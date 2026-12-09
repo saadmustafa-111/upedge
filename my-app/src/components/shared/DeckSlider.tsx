@@ -136,7 +136,7 @@ export function DeckSlider({
               <div
                 key={index}
                 className={cn(
-                  "flex-[0_0_86%] sm:flex-[0_0_70%] min-w-0",
+                  "flex-[0_0_92%] sm:flex-[0_0_72%] min-w-0",
                   "transition-all duration-300 ease-out",
                   slideClassName
                 )}
@@ -150,20 +150,8 @@ export function DeckSlider({
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${slides.length}`}
               >
-                {/* Card wrapper with premium styling */}
-                <div
-                  className={cn(
-                    "relative h-full rounded-3xl overflow-hidden",
-                    "bg-card",
-                    "transition-shadow duration-300",
-                    isActive && !shouldReduceMotion && [
-                      "shadow-[0_18px_38px_rgba(18,18,18,0.08)]",
-                      "dark:shadow-[0_18px_38px_rgba(0,0,0,0.24)]",
-                    ],
-                    !isActive && "shadow-lg"
-                  )}
-                >
-                  {/* Card content */}
+                {/* Slide renders its own full card chrome (bg/border/radius) */}
+                <div className="relative h-full">
                   {slide}
                 </div>
               </div>

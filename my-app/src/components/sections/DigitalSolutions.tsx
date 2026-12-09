@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { ShoppingCart, Package, Pill, Globe, Headphones, Monitor, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DeckSlider } from "@/components/shared/DeckSlider";
@@ -97,14 +96,6 @@ const digitalServices = [
   },
 ];
 
-const perfectFor = [
-  "Retail Shops",
-  "Medical Stores",
-  "Grocery/Mini Mart",
-  "Electronics",
-  "Small Clinics",
-];
-
 const whatWeBuild = [
   "Point of Sale (POS)",
   "Inventory Systems",
@@ -178,7 +169,7 @@ Please guide me with the best solution for my business.`
   return (
     <section
       id="digital"
-      className="relative overflow-hidden bg-zinc-50 py-16 sm:py-20 md:py-24 lg:py-32 scroll-mt-20 dark:bg-zinc-950"
+      className="relative overflow-hidden bg-zinc-50 py-16 sm:py-20 md:py-24 lg:py-32 scroll-mt-20 dark:bg-[var(--luxe-navy)]"
     >
       <div className="relative container mx-auto px-4 sm:px-6">
         {/* Section Header */}
@@ -187,28 +178,20 @@ Please guide me with the best solution for my business.`
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: shouldReduceMotion ? 0.3 : 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 md:mb-20"
+          className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 md:mb-20"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 sm:mb-6">
-            <span className="text-zinc-950 dark:text-white">Digital Solutions for Retail Businesses</span>
+          <span
+            className="mb-3 inline-block text-[11px] font-semibold uppercase tracking-[0.28em]"
+            style={{ color: "var(--luxe-gold)" }}
+          >
+            For Retail & Business
+          </span>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight mb-4 sm:mb-6">
+            <span className="text-zinc-950 dark:text-white">Digital Solutions for Retail</span>
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-muted-foreground dark:text-slate-300 leading-relaxed mb-4 sm:mb-6">
-            Empower your retail business with professional software solutions. From smart POS systems to online ordering—we build custom tools that streamline operations, reduce manual work, and help you serve customers better.
+          <p className="text-base sm:text-lg text-muted-foreground dark:text-zinc-300 leading-relaxed">
+            Custom software that streamlines billing, stock, and operations — built for your business.
           </p>
-          
-          {/* Perfect For badges */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="text-xs sm:text-sm text-muted-foreground dark:text-slate-400 font-medium">Perfect for:</span>
-            {perfectFor.map((item) => (
-              <Badge
-                key={item}
-                variant="outline"
-                className="border-zinc-200 bg-white text-foreground dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 text-xs"
-              >
-                {item}
-              </Badge>
-            ))}
-          </div>
         </motion.div>
 
         {/* Digital Services Cards */}
@@ -229,26 +212,16 @@ Please guide me with the best solution for my business.`
               >
                 <div
                   className={cn(
-                    "relative h-full overflow-hidden rounded-[1.75rem] border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 sm:p-8",
-                    "shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)]",
-                    "hover:shadow-[0_8px_40px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_8px_40px_rgba(0,0,0,0.4)]",
-                    "transition-all duration-300 group"
+                    "group relative h-full overflow-hidden rounded-xl border border-zinc-200 bg-white p-6 dark:border-[var(--luxe-navy-border)] dark:bg-[var(--luxe-navy-light)] sm:p-8",
+                    "transition-all duration-300 hover:-translate-y-1"
                   )}
                 >
-                  {/* Tag Badge */}
-                  {service.tag && (
-                    <div className="absolute top-4 right-4 z-10">
-                      <Badge
-                        className={cn(
-                          "text-[10px] sm:text-xs font-semibold px-2 py-0.5",
-                          "border-amber-200 bg-amber-50 text-amber-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-amber-300"
-                        )}
-                      >
-                        {service.tag}
-                      </Badge>
-                    </div>
-                  )}
+                  <div
+                    className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 dark:opacity-60"
+                    style={{ background: "radial-gradient(circle at 85% 0%, var(--luxe-gold-soft), transparent 55%)" }}
+                  />
 
+                  <div className="relative">
                   {/* Image Carousel */}
                   {service.images && service.images.length > 0 && (
                     <div className="relative w-full h-40 sm:h-48 rounded-2xl overflow-hidden mb-4 group/carousel">
@@ -258,7 +231,19 @@ Please guide me with the best solution for my business.`
                         fill
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />
-                      
+
+                      {/* Tag Badge */}
+                      {service.tag && (
+                        <div className="absolute top-3 right-3 z-10">
+                          <span
+                            className="whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] backdrop-blur-sm sm:text-xs"
+                            style={{ borderColor: "var(--luxe-gold)", color: "var(--luxe-gold)", backgroundColor: "rgba(9,9,11,0.7)" }}
+                          >
+                            {service.tag}
+                          </span>
+                        </div>
+                      )}
+
                       {/* Carousel Controls */}
                       {service.images.length > 1 && (
                         <>
@@ -311,36 +296,23 @@ Please guide me with the best solution for my business.`
                   )}
 
                   {/* Icon */}
-                  <div className={cn(
-                    "w-14 h-14 sm:w-16 sm:h-16 rounded-2xl mb-4 sm:mb-6 flex items-center justify-center transition-all duration-300",
-                    "bg-amber-50 text-amber-600 dark:bg-zinc-900 dark:text-amber-400",
-                    "group-hover:scale-110"
-                  )}>
-                    <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
+                  <div
+                    className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border transition-all duration-300 group-hover:scale-110 dark:bg-transparent sm:mb-6 sm:h-16 sm:w-16"
+                    style={{ borderColor: "var(--luxe-gold)", backgroundColor: "var(--luxe-gold-soft)" }}
+                  >
+                    <Icon className="h-7 w-7 sm:h-8 sm:w-8" style={{ color: "var(--luxe-gold)" }} />
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl sm:text-2xl font-bold text-foreground dark:text-white mb-3 sm:mb-4">
+                  <h3 className="font-heading mb-3 text-xl text-foreground dark:text-white sm:mb-4 sm:text-2xl">
                     {service.title}
                   </h3>
 
                   {/* One-liner */}
-                  <p className="text-sm sm:text-base text-muted-foreground dark:text-slate-400 mb-4 sm:mb-6 leading-relaxed">
+                  <p className="text-sm sm:text-base text-muted-foreground dark:text-zinc-400 leading-relaxed">
                     {service.oneLiner}
                   </p>
-
-                  {/* Features */}
-                  <ul className="space-y-2 sm:space-y-3">
-                    {service.features.map((feature, idx) => (
-                      <li
-                        key={idx}
-                        className="flex items-start gap-2 text-sm sm:text-base text-foreground/80 dark:text-slate-200"
-                      >
-                        <span className="text-amber-600 dark:text-amber-400 mt-0.5 shrink-0">✓</span>
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  </div>
                 </div>
               </motion.div>
             );
@@ -356,15 +328,16 @@ Please guide me with the best solution for my business.`
           transition={{ duration: shouldReduceMotion ? 0.3 : 0.6, delay: shouldReduceMotion ? 0 : 0.3 }}
           className="text-center mb-8 sm:mb-12"
         >
-          <p className="text-sm sm:text-base text-muted-foreground dark:text-slate-400 mb-4 sm:mb-6 font-medium">Our Technology Stack</p>
+          <p className="text-sm sm:text-base text-muted-foreground dark:text-zinc-400 mb-4 sm:mb-6 font-medium">Our Technology Stack</p>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             {whatWeBuild.map((item) => (
-              <Badge
+              <span
                 key={item}
-                className="text-xs sm:text-sm bg-amber-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 border-amber-200 dark:border-zinc-800"
+                className="rounded-full border px-3 py-1.5 text-xs font-medium text-zinc-900 dark:text-white sm:text-sm"
+                style={{ borderColor: "rgba(201,162,74,0.3)", backgroundColor: "var(--luxe-gold-soft)" }}
               >
                 {item}
-              </Badge>
+              </span>
             ))}
           </div>
         </motion.div>
@@ -378,15 +351,15 @@ Please guide me with the best solution for my business.`
           className="max-w-4xl mx-auto mb-10 sm:mb-14"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-2xl mx-auto">
-            <div className="rounded-[1.5rem] border border-zinc-200 bg-zinc-50 p-4 text-center dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400 mb-1">100%</div>
-              <div className="text-xs sm:text-sm text-muted-foreground dark:text-slate-400">Custom Built</div>
-              <div className="text-[10px] sm:text-xs text-muted-foreground/80 dark:text-slate-500 mt-1">Tailored to your business</div>
+            <div className="rounded-xl border border-zinc-200 bg-white p-4 text-center dark:border-[var(--luxe-navy-border)] dark:bg-[var(--luxe-navy-light)]">
+              <div className="mb-1 text-2xl sm:text-3xl font-bold" style={{ color: "var(--luxe-gold)" }}>100%</div>
+              <div className="text-xs sm:text-sm text-muted-foreground dark:text-zinc-400">Custom Built</div>
+              <div className="text-[10px] sm:text-xs text-muted-foreground/80 dark:text-zinc-500 mt-1">Tailored to your business</div>
             </div>
-            <div className="rounded-[1.5rem] border border-zinc-200 bg-zinc-50 p-4 text-center dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="rounded-xl border border-zinc-200 bg-white p-4 text-center dark:border-[var(--luxe-navy-border)] dark:bg-[var(--luxe-navy-light)]">
               <div className="mb-1 text-2xl font-bold text-zinc-950 dark:text-white sm:text-3xl">24/7</div>
-              <div className="text-xs sm:text-sm text-muted-foreground dark:text-slate-400">Support Available</div>
-              <div className="text-[10px] sm:text-xs text-muted-foreground/80 dark:text-slate-500 mt-1">We're here when you need us</div>
+              <div className="text-xs sm:text-sm text-muted-foreground dark:text-zinc-400">Support Available</div>
+              <div className="text-[10px] sm:text-xs text-muted-foreground/80 dark:text-zinc-500 mt-1">We're here when you need us</div>
             </div>
           </div>
         </motion.div>
@@ -401,11 +374,8 @@ Please guide me with the best solution for my business.`
         >
           <Button
             onClick={handleWhatsAppClick}
-            className={cn(
-              "w-full sm:w-auto rounded-xl font-semibold text-base sm:text-lg px-6 sm:px-8",
-              "shadow-[0_12px_24px_rgba(18,18,18,0.14)] hover:shadow-[0_16px_30px_rgba(18,18,18,0.18)]",
-              "transition-all duration-300"
-            )}
+            className="w-full rounded-lg border-0 px-6 text-base font-semibold transition-all duration-300 sm:w-auto sm:px-8 sm:text-lg"
+            style={{ backgroundColor: "var(--luxe-gold)", color: "#09090b" }}
             size="lg"
           >
             Discuss Your Requirement
@@ -414,12 +384,8 @@ Please guide me with the best solution for my business.`
           <Button
             onClick={handleScrollToContact}
             variant="outline"
-            className={cn(
-              "w-full sm:w-auto rounded-xl font-semibold text-base sm:text-lg px-6 sm:px-8",
-              "bg-white dark:bg-zinc-900 border-2 border-zinc-200 dark:border-zinc-800",
-              "hover:bg-white dark:hover:bg-zinc-900 hover:border-amber-300 dark:hover:border-zinc-700",
-              "transition-all duration-300"
-            )}
+            className="w-full rounded-lg border-2 bg-transparent px-6 text-base font-semibold transition-all duration-300 hover:bg-transparent sm:w-auto sm:px-8 sm:text-lg"
+            style={{ borderColor: "var(--luxe-gold)", color: "var(--luxe-gold)" }}
             size="lg"
           >
             Request Site Survey
@@ -432,9 +398,9 @@ Please guide me with the best solution for my business.`
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: shouldReduceMotion ? 0.3 : 0.6, delay: shouldReduceMotion ? 0 : 0.5 }}
-          className="text-center text-sm sm:text-base text-muted-foreground dark:text-slate-400"
+          className="text-center text-sm sm:text-base text-muted-foreground dark:text-zinc-400"
         >
-          <span className="font-semibold text-amber-600 dark:text-amber-400">Security & Surveillance</span> is our primary expertise. Digital solutions are offered as complementary services for our business clients seeking comprehensive technology integration.
+          <span className="font-semibold" style={{ color: "var(--luxe-gold)" }}>Security & Surveillance</span> is our primary expertise. Digital solutions are offered as complementary services for our business clients seeking comprehensive technology integration.
         </motion.p>
       </div>
     </section>

@@ -3,13 +3,15 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Shield, Network, ArrowRight } from "lucide-react";
+import { Shield, Code, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DeckSlider } from "@/components/shared/DeckSlider";
 
 const solutions = [
   {
     id: "security",
+    number: "01",
+    eyebrow: "Physical Security",
     icon: Shield,
     title: "Security & Surveillance",
     outcome: "Complete visibility and incident tracking for your property",
@@ -17,24 +19,23 @@ const solutions = [
       "CCTV Cameras (Analog / IP / Wireless)",
       "System Design & Coverage Planning",
       "Installation & Remote Viewing Setup",
+      "Biometric Attendance & Door Access Control (RFID)",
     ],
-    iconColor: "text-zinc-950 dark:text-white",
-    iconBg: "bg-zinc-50 dark:bg-zinc-900",
     image: "/dvr.png",
   },
   {
-    id: "networking",
-    icon: Network,
-    title: "Networking & Access Control",
-    outcome: "Reliable connectivity and secure entry management",
+    id: "software",
+    number: "02",
+    eyebrow: "Digital Systems",
+    icon: Code,
+    title: "Software & Digital Solutions",
+    outcome: "Custom software to run and grow your business",
     features: [
-      "Structured Cabling (LAN/WAN) & Network Setup",
-      "Switches, Routers & Secure Configuration",
-      "Biometric Attendance & Door Access Control (RFID)",
+      "POS, Inventory & Billing Systems",
+      "Business Websites & Online Ordering",
+      "Admin Dashboards & Reporting",
     ],
-    iconColor: "text-zinc-950 dark:text-white",
-    iconBg: "bg-zinc-50 dark:bg-zinc-900",
-    image: "/dvr.png",
+    image: "/POS/pexels-imin-technology-276315592-12935051.jpg",
   },
 ];
 
@@ -70,7 +71,7 @@ export function Solutions() {
             <span className="text-zinc-950 dark:text-white">Complete Solutions</span>
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-zinc-700 dark:text-zinc-300 leading-relaxed">
-            Security, networking, and access control tailored for homes, offices, retail, and industrial spaces
+            Security, surveillance, and software tailored for homes, offices, retail, and industrial spaces
           </p>
         </motion.div>
 
@@ -92,41 +93,76 @@ export function Solutions() {
                 }}
                 className="h-full"
               >
-                <div
-                  className={cn(
-                    "relative h-full overflow-hidden rounded-[1.75rem] border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950 sm:p-8",
-                    "shadow-[0_8px_28px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.24)]",
-                    "hover:shadow-[0_12px_32px_rgba(18,18,18,0.08)] dark:hover:shadow-[0_12px_32px_rgba(0,0,0,0.22)]",
-                    "hover:-translate-y-1 transition-all duration-500 ease-out group"
-                  )}
-                >
-                  <div className="relative flex flex-col h-full">
-                    <div className="flex items-start justify-between mb-4 sm:mb-6">
-                      <div className={cn("w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center transition-all duration-300", solution.iconBg, "group-hover:scale-105")}>
-                        <Icon className={cn("w-7 h-7 sm:w-8 sm:h-8", solution.iconColor)} />
+                <div className="group relative h-full overflow-hidden rounded-xl border border-[var(--luxe-navy-border)] bg-[var(--luxe-navy)] p-7 sm:p-10">
+                  {/* Ambient gold glow */}
+                  <div
+                    className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-500 group-hover:opacity-100"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 85% 0%, var(--luxe-gold-soft), transparent 55%)",
+                    }}
+                  />
+
+                  <div className="relative flex h-full flex-col">
+                    {/* Top row: number + icon badge, image */}
+                    <div className="mb-8 flex items-start justify-between">
+                      <div className="flex items-center gap-3">
+                        <div
+                          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 sm:h-16 sm:w-16"
+                          style={{ borderColor: "var(--luxe-gold)" }}
+                        >
+                          <Icon className="h-6 w-6 sm:h-7 sm:w-7" style={{ color: "var(--luxe-gold)" }} />
+                        </div>
+                        <span
+                          className="font-heading text-3xl sm:text-4xl"
+                          style={{ color: "var(--luxe-gold)", opacity: 0.5 }}
+                        >
+                          {solution.number}
+                        </span>
                       </div>
 
                       {solution.image && (
-                        <div className="relative w-28 h-28 sm:w-32 sm:h-32 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
-                          <Image src={solution.image} alt={solution.title} fill className="object-cover" sizes="128px" />
-                          <div className="absolute inset-0 bg-black/10"></div>
+                        <div className="relative h-24 w-24 overflow-hidden rounded-lg border border-[var(--luxe-navy-border)] sm:h-28 sm:w-28">
+                          <Image src={solution.image} alt={solution.title} fill className="object-cover" sizes="112px" />
+                          <div
+                            className="pointer-events-none absolute inset-0"
+                            style={{ background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0) 100%)" }}
+                          />
                         </div>
                       )}
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-bold text-foreground dark:text-white mb-2 sm:mb-3">
+                    {/* Eyebrow */}
+                    <span
+                      className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em]"
+                      style={{ color: "var(--luxe-gold)" }}
+                    >
+                      {solution.eyebrow}
+                    </span>
+
+                    <h3 className="font-heading mb-3 text-2xl text-white sm:text-3xl">
                       {solution.title}
                     </h3>
 
-                    <p className="mb-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 sm:mb-6 sm:text-base">
+                    {/* Ornamental divider */}
+                    <div className="mb-4 flex items-center gap-3 sm:mb-5">
+                      <span className="h-px w-8 bg-[var(--luxe-navy-border)]" />
+                      <span className="text-xs" style={{ color: "var(--luxe-gold)" }}>✦</span>
+                      <span className="h-px flex-1 bg-[var(--luxe-navy-border)]" />
+                    </div>
+
+                    <p className="mb-6 text-sm italic leading-relaxed text-zinc-400 sm:mb-8 sm:text-base">
                       {solution.outcome}
                     </p>
 
-                    <div className="space-y-2 sm:space-y-3 mb-6 sm:mb-8 flex-grow">
+                    <div className="mb-8 flex-grow space-y-2 sm:mb-10 sm:space-y-2.5">
                       {solution.features.map((feature, idx) => (
-                        <div key={idx} className="flex items-start gap-2 sm:gap-3">
-                          <div className={cn("w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0", solution.iconColor)}></div>
-                          <span className="text-sm sm:text-base text-zinc-800 dark:text-zinc-200 leading-relaxed">
+                        <div
+                          key={idx}
+                          className="flex items-center gap-3 rounded-md border border-[var(--luxe-navy-border)] bg-[var(--luxe-navy-light)]/60 px-4 py-2.5 transition-colors duration-300 group-hover:border-[var(--luxe-navy-lighter)]"
+                        >
+                          <span style={{ color: "var(--luxe-gold)" }}>—</span>
+                          <span className="text-sm leading-relaxed text-zinc-200 sm:text-base">
                             {feature}
                           </span>
                         </div>
@@ -135,15 +171,23 @@ export function Solutions() {
 
                     <Button
                       onClick={handleScrollToBlueprint}
-                      className={cn(
-                        "w-full group/btn relative overflow-hidden border-0",
-                        "bg-primary text-primary-foreground font-semibold py-5 sm:py-6 rounded-xl",
-                        "transition-all duration-300"
-                      )}
+                      className="w-full border bg-transparent py-5 text-xs font-semibold uppercase tracking-[0.2em] sm:py-6"
+                      style={{
+                        borderColor: "var(--luxe-gold)",
+                        color: "var(--luxe-gold)",
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.backgroundColor = "var(--luxe-gold)";
+                        e.currentTarget.style.color = "#09090b";
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.backgroundColor = "transparent";
+                        e.currentTarget.style.color = "var(--luxe-gold)";
+                      }}
                     >
                       <span className="relative z-10 flex items-center justify-center gap-2">
                         Request Plan
-                        <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
                       </span>
                     </Button>
                   </div>

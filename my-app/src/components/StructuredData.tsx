@@ -7,7 +7,7 @@ export function StructuredData() {
     url: "https://upedgetechnologies.shop",
     logo: "https://upedgetechnologies.shop/favicon.png",
     description:
-      "Professional security cameras installer in Abbottabad, Islamabad, Lahore and across Pakistan. Premium Security & Surveillance (CCTV), Networking Solutions, Access Control, and digital systems.",
+      "Professional security cameras installer in Abbottabad, Islamabad, Lahore and across Pakistan. Premium Security & Surveillance (CCTV), Software Solutions, Access Control, and digital systems.",
     address: {
       "@type": "PostalAddress",
       addressCountry: "PK",
@@ -39,7 +39,7 @@ export function StructuredData() {
     name: "UpEdge Technologies",
     image: "https://upedgetechnologies.shop/favicon.png",
     description:
-      "Leading security cameras installer in Abbottabad and provider of Security & Surveillance (CCTV), Networking Solutions, Access Control, and digital systems across Pakistan",
+      "Leading security cameras installer in Abbottabad and provider of Security & Surveillance (CCTV), Software Solutions, Access Control, and digital systems across Pakistan",
     url: "https://upedgetechnologies.shop",
     priceRange: "$$",
     address: {
@@ -99,8 +99,8 @@ export function StructuredData() {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Networking Solutions",
-            description: "Structured cabling, network design, and IT infrastructure",
+            name: "Software Solutions",
+            description: "POS, inventory, business websites, and custom software systems",
           },
         },
       ],

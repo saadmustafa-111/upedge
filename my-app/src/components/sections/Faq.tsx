@@ -2,16 +2,14 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { MessageCircle, HelpCircle } from "lucide-react";
+import { HelpCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { WHATSAPP_URL } from "@/lib/constants";
 
 const faqItems = [
   {
@@ -211,51 +209,6 @@ export function Faq() {
             <FaqAccordion items={faqItems} />
           </motion.div>
         </div>
-
-        {/* Still Unsure Callout */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: shouldReduceMotion ? 0.3 : 0.6 }}
-          className="max-w-3xl mx-auto"
-        >
-          <div
-            className={cn(
-              "rounded-[1.75rem] border border-zinc-200 bg-white p-8 text-center transition-all duration-300 dark:border-zinc-800 dark:bg-zinc-900 sm:p-10",
-              "shadow-[0_18px_40px_rgba(18,18,18,0.06)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.22)]"
-            )}
-          >
-            <div className="mb-6">
-              <h3 className="text-xl sm:text-2xl font-bold text-foreground dark:text-white mb-3">
-                Still unsure?
-              </h3>
-              <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                Send us your space details and we'll suggest the right setup.
-              </p>
-            </div>
-
-            <Button
-              asChild
-              className={cn(
-                "rounded-xl font-semibold",
-                "bg-primary text-primary-foreground",
-                "transition-all duration-300"
-              )}
-              size="lg"
-            >
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cursor-pointer"
-              >
-                <MessageCircle className="mr-2 w-5 h-5" />
-                WhatsApp for Quick Quote
-              </a>
-            </Button>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

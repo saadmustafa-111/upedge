@@ -1,90 +1,103 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import {
   Camera,
-  Wifi,
+  Code,
   Fingerprint,
   Wrench,
   Lightbulb,
-  Check,
   ArrowRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type ServiceCategory = {
   id: string;
+  number: string;
+  eyebrow: string;
   title: string;
+  tagline: string;
   icon: typeof Camera;
   image?: string;
+  imageFit?: "cover" | "contain";
   services: string[];
 };
 
 const serviceCategories: ServiceCategory[] = [
   {
     id: "surveillance",
-    title: "Surveillance & CCTV Solutions",
+    number: "01",
+    eyebrow: "Physical Security",
+    title: "Surveillance & CCTV",
+    tagline: "Round-the-clock visibility with professional-grade camera systems.",
     icon: Camera,
+    image: "/camara2.png",
+    imageFit: "contain",
     services: [
       "Security Cameras (Analog / IP / Wireless)",
       "System Design & Coverage Planning",
-      "Professional Installation & Configuration",
       "Remote Viewing Setup (Mobile & PC)",
-      "Troubleshooting & Repairs",
-      "Annual Maintenance Contracts (AMC)",
     ],
   },
   {
-    id: "networking",
-    title: "Networking Solutions",
-    icon: Wifi,
+    id: "software",
+    number: "02",
+    eyebrow: "Digital Systems",
+    title: "Software & Digital Solutions",
+    tagline: "Custom software that streamlines billing, stock, and operations.",
+    icon: Code,
+    image: "/POS/pexels-imin-technology-276315592-12935071.jpg",
+    imageFit: "cover",
     services: [
-      "Structured Cabling (LAN/WAN)",
-      "Network Design & Planning",
-      "Switch & Router Configuration",
-      "Network Optimization",
-      "Secure Networking Solutions",
+      "POS, Inventory & Billing Systems",
+      "Business Websites & eCommerce",
+      "Admin Dashboards & Reporting",
     ],
   },
   {
     id: "access-control",
+    number: "03",
+    eyebrow: "Access Management",
     title: "Biometric & Access Control",
+    tagline: "Secure entry and attendance with biometric precision.",
     icon: Fingerprint,
+    image: "/camara1.png",
+    imageFit: "contain",
     services: [
       "Biometric Attendance Machines",
       "Door Access Control Systems",
       "RFID / Card / Fingerprint Solutions",
-      "User Management & Reports",
     ],
   },
   {
     id: "maintenance",
+    number: "04",
+    eyebrow: "Ongoing Care",
     title: "Technical Support & Maintenance",
+    tagline: "Dedicated support that keeps your systems running smoothly.",
     icon: Wrench,
+    image: "/support/pexels-yankrukov-8867201.jpg",
+    imageFit: "cover",
     services: [
       "Preventive & Corrective Maintenance",
       "On-site & Remote Support",
       "System Health Checks",
-      "Upgrades & Expansions",
     ],
   },
   {
     id: "consultancy",
+    number: "05",
+    eyebrow: "Strategic Planning",
     title: "Consultancy",
+    tagline: "Expert guidance to design the right system the first time.",
     icon: Lightbulb,
+    image: "/support/altumcode-oZ61KFUQsus-unsplash.jpg",
+    imageFit: "cover",
     services: [
       "Security Risk Assessment",
-      "IT & Network Consultancy",
-      "Project Planning & Design",
+      "IT & Software Consultancy",
       "Cost-effective Solution Design",
     ],
   },
@@ -92,7 +105,6 @@ const serviceCategories: ServiceCategory[] = [
 
 export function Services() {
   const shouldReduceMotion = useReducedMotion();
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
   const handleScrollToContact = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -110,7 +122,7 @@ export function Services() {
   };
 
   return (
-    <section id="services" className="relative overflow-hidden bg-zinc-950 py-16 sm:py-20 md:py-24 lg:py-32 scroll-mt-20 dark:bg-zinc-900">
+    <section id="services" className="relative overflow-hidden bg-[#f6f3ec] py-16 sm:py-20 md:py-24 lg:py-32 scroll-mt-20 dark:bg-[var(--luxe-navy)]">
       <div className="relative container mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -119,156 +131,90 @@ export function Services() {
           transition={{ duration: shouldReduceMotion ? 0.3 : 0.6 }}
           className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 md:mb-20"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 sm:mb-6">
-            <span className="text-white dark:text-white">Our Services</span>
+          <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl tracking-tight mb-4 sm:mb-6 text-zinc-950 dark:text-white">
+            Our Services
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-zinc-300 dark:text-zinc-300 leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-zinc-600 dark:text-zinc-300 leading-relaxed">
             Comprehensive solutions from design to installation and ongoing support
           </p>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: shouldReduceMotion ? 0.3 : 0.6 }}
-          className="max-w-5xl mx-auto"
-        >
-          <div className="hidden lg:block mb-8">
-            <div className="flex flex-wrap gap-3 justify-center">
-              {serviceCategories.map((category) => {
-                const Icon = category.icon;
-                return (
-                  <button
-                    key={category.id}
-                    onClick={() => setActiveCategory(category.id === activeCategory ? null : category.id)}
-                    className={cn(
-                      "flex min-h-12 items-center gap-2 rounded-xl border px-5 py-3 font-semibold transition-all duration-300",
-                      activeCategory === category.id
-                        ? "border-white bg-white text-black shadow-[0_12px_24px_rgba(18,18,18,0.14)]"
-                        : "border-zinc-700 bg-zinc-900 text-white hover:border-zinc-500 hover:bg-zinc-800 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white dark:hover:border-zinc-500 dark:hover:bg-zinc-800"
-                    )}
-                  >
-                    <Icon className={cn("h-4 w-4", activeCategory === category.id ? "text-black" : "text-zinc-300 group-hover:text-white")} />
-                    <span className="text-sm">{category.title}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="hidden lg:block">
-            {activeCategory && (
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3 lg:gap-8">
+          {serviceCategories.map((category, index) => {
+            const Icon = category.icon;
+            return (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3 }}
-                className={cn(
-                  "relative overflow-hidden rounded-[1.75rem] border transition-all duration-300",
-                  "bg-white dark:bg-black border-zinc-200 dark:border-zinc-800",
-                  "shadow-[0_18px_40px_rgba(18,18,18,0.08)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.22)]",
-                  "p-8"
-                )}
+                key={category.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: shouldReduceMotion ? 0.3 : 0.6,
+                  delay: shouldReduceMotion ? 0 : index * 0.08,
+                }}
+                className="group relative aspect-[3/4] overflow-hidden rounded-lg border border-zinc-200 dark:border-[var(--luxe-navy-border)]"
               >
-                {serviceCategories
-                  .filter((cat) => cat.id === activeCategory)
-                  .map((category) => {
-                    const Icon = category.icon;
-                    const hasImage = category.image;
-                    return (
-                      <div key={category.id} className={cn(hasImage && "grid lg:grid-cols-2 gap-8 items-start")}>
-                        <div>
-                          <div className="flex items-center gap-3 mb-6">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
-                              <Icon className="h-6 w-6" />
-                            </div>
-                            <h3 className="text-2xl font-bold text-zinc-950 dark:text-white">{category.title}</h3>
-                          </div>
-
-                          <div className={cn("grid gap-4", hasImage ? "grid-cols-1" : "sm:grid-cols-2")}>
-                            {category.services.map((service, idx) => (
-                              <div key={idx} className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900">
-                                <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-zinc-700 dark:text-zinc-300" />
-                                <span className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300">{service}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        {hasImage && category.image && (
-                          <div className="relative h-full min-h-[500px] overflow-hidden rounded-[1.5rem] border border-zinc-200 shadow-[0_18px_40px_rgba(18,18,18,0.1)] dark:border-zinc-800 dark:shadow-[0_18px_40px_rgba(0,0,0,0.24)] lg:min-h-[600px]">
-                            <Image src={category.image} alt={category.title} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" priority />
-                            <div className="absolute inset-0 bg-black/25"></div>
-
-                            <div className="absolute bottom-6 left-6 right-6">
-                              <div className="inline-flex items-center rounded-full border border-zinc-200 bg-white/95 px-3 py-1.5 text-base text-zinc-950 dark:border-zinc-700 dark:bg-black/95 dark:text-white">
-                                Professional System Installations
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-              </motion.div>
-            )}
-
-            {!activeCategory && (
-              <div className="py-12 text-center text-zinc-400 dark:text-zinc-400">
-                Select a service category to view details
-              </div>
-            )}
-          </div>
-
-          <Accordion type="single" collapsible className="lg:hidden space-y-4">
-            {serviceCategories.map((category) => {
-              const Icon = category.icon;
-              return (
-                <AccordionItem
-                  key={category.id}
-                  value={category.id}
-                  className={cn(
-                    "relative overflow-hidden rounded-[1.5rem] border transition-all duration-300",
-                    "bg-white dark:bg-black border-zinc-200 dark:border-zinc-800",
-                    "shadow-[0_10px_24px_rgba(18,18,18,0.06)] dark:shadow-[0_10px_24px_rgba(0,0,0,0.18)]",
-                    "hover:border-zinc-400 dark:hover:border-zinc-700 hover:shadow-[0_14px_30px_rgba(18,18,18,0.1)] dark:hover:shadow-[0_14px_30px_rgba(0,0,0,0.22)]"
-                  )}
-                >
-                  <AccordionTrigger className="px-5 py-4 hover:no-underline">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <span className="text-base font-bold text-zinc-950 dark:text-white text-left">{category.title}</span>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent className="px-5 pb-5">
-                    {category.image && (
-                      <div className="relative mb-4 h-56 overflow-hidden rounded-xl border border-zinc-200 shadow-[0_14px_28px_rgba(18,18,18,0.1)] dark:border-zinc-800 dark:shadow-[0_14px_28px_rgba(0,0,0,0.22)] sm:h-64">
-                        <Image src={category.image} alt={category.title} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" priority />
-                        <div className="absolute inset-0 bg-black/25"></div>
-                        <div className="absolute bottom-3 left-3 right-3">
-                          <div className="inline-flex items-center rounded-full border border-zinc-200 bg-white/95 px-3 py-1.5 text-sm text-zinc-950 dark:border-zinc-700 dark:bg-black/95 dark:text-white">
-                            Professional System Installations
-                          </div>
-                        </div>
-                      </div>
+                {category.image ? (
+                  <Image
+                    src={category.image}
+                    alt={category.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className={cn(
+                      "transition-transform duration-500 group-hover:scale-105",
+                      category.imageFit === "contain" ? "bg-[var(--luxe-navy-light)] object-contain p-10" : "object-cover"
                     )}
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center bg-[var(--luxe-navy)]">
+                    <Icon className="h-20 w-20 opacity-50" style={{ color: "var(--luxe-gold)" }} />
+                  </div>
+                )}
 
-                    <div className="space-y-3 pt-2">
-                      {category.services.map((service, idx) => (
-                        <div key={idx} className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900">
-                          <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-zinc-700 dark:text-zinc-300" />
-                          <span className="text-sm text-zinc-600 dark:text-zinc-300">{service}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              );
-            })}
-          </Accordion>
-        </motion.div>
+                {/* Bottom gradient for legible overlay text */}
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 22%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0) 75%)",
+                  }}
+                />
+
+                <span
+                  className="absolute left-4 top-4 rounded-full border border-white/15 bg-black/60 px-2.5 py-1 text-[11px] font-semibold tracking-[0.15em] backdrop-blur-sm"
+                  style={{ color: "var(--luxe-gold)" }}
+                >
+                  {category.number}
+                </span>
+
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                  <span
+                    className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.25em]"
+                    style={{ color: "var(--luxe-gold)" }}
+                  >
+                    {category.eyebrow}
+                  </span>
+
+                  <h3 className="font-heading mb-1.5 text-xl text-white sm:text-2xl">
+                    {category.title}
+                  </h3>
+
+                  <p className="mb-3 text-xs leading-relaxed text-zinc-300 sm:text-sm">
+                    {category.tagline}
+                  </p>
+
+                  <button
+                    onClick={handleScrollToContact}
+                    className="inline-flex items-center gap-1.5 border-b border-white/40 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-300 group-hover:border-white"
+                  >
+                    View Services
+                    <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
+                  </button>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -280,15 +226,15 @@ export function Services() {
           <Button
             onClick={handleScrollToContact}
             className={cn(
-              "rounded-xl border border-white bg-white px-8 py-6 font-semibold text-black",
-              "hover:bg-zinc-200 hover:text-black",
-              "shadow-[0_12px_24px_rgba(18,18,18,0.14)] hover:shadow-[0_16px_30px_rgba(18,18,18,0.18)]",
+              "rounded-xl border border-[var(--luxe-navy)] bg-[var(--luxe-navy)] px-8 py-6 font-semibold text-white",
+              "hover:bg-[var(--luxe-navy-border)]",
+              "dark:border-white dark:bg-white dark:text-black dark:hover:bg-zinc-200",
               "transition-all duration-300"
             )}
             size="lg"
           >
             Request a Consultation
-            <ArrowRight className="ml-2 h-4 w-4 text-black" />
+            <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         </motion.div>
       </div>
