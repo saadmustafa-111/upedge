@@ -90,12 +90,14 @@ function TeamCard({
               ? "object-contain p-8 text-zinc-300 dark:text-zinc-700"
               : member.imageFit
           )}
-          sizes={mobile ? "(max-width: 768px) 88vw, 420px" : "(max-width: 1024px) 50vw, 25vw"}
+          sizes={mobile ? "(max-width: 768px) 88vw, 420px" : "(max-width: 1280px) 33vw, 20vw"}
         />
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{ background: "linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 45%)" }}
-        />
+        {!member.image.includes("avatar-placeholder") && (
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{ background: "linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 45%)" }}
+          />
+        )}
         <span
           className="absolute bottom-0 left-0 h-[3px] w-10 transition-all duration-500 group-hover:w-full"
           style={{ backgroundColor: "var(--luxe-gold)" }}
@@ -104,7 +106,7 @@ function TeamCard({
 
       <div className={cn("relative flex flex-1 flex-col", mobile ? "px-5 py-5" : "px-5 py-6 lg:px-6 lg:py-7")}>
         <p
-          className="text-[0.68rem] font-semibold uppercase leading-snug tracking-[0.14em]"
+          className="text-[0.68rem] font-semibold uppercase leading-snug tracking-[0.14em] min-h-[2lh]"
           style={{ color: "var(--luxe-gold)" }}
         >
           {member.role}
@@ -164,7 +166,7 @@ export function Team() {
           </p>
         </motion.div>
 
-        <div className="mx-auto hidden max-w-7xl items-stretch gap-6 md:grid md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <div className="mx-auto hidden max-w-7xl auto-rows-fr items-stretch gap-6 md:grid md:grid-cols-2 lg:grid-cols-3 lg:gap-6 xl:grid-cols-5 xl:gap-5">
           {teamMembers.map((member, index) => (
             <motion.div
               key={member.id}
