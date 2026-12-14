@@ -5,7 +5,18 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { MobileSlider } from "@/components/shared/MobileSlider";
 
-const teamMembers = [
+type TeamMember = {
+  id: number;
+  name: string;
+  role: string;
+  image: string;
+  imageFit: string;
+  imageAlt?: string;
+  bio: string;
+  expertise: string[];
+};
+
+const teamMembers: TeamMember[] = [
   {
     id: 1,
     name: "Umair Mustafa",
@@ -42,13 +53,23 @@ const teamMembers = [
     bio: "Builds and ships end-to-end web applications — from robust backend APIs to polished, responsive front-end interfaces for UpEdge's clients.",
     expertise: ["Full-Stack Development", "API Integrations", "Web Apps"],
   },
+  {
+    id: 5,
+    name: "Nayab Arif",
+    role: "SEO Specialist",
+    image: "/team/avatar-placeholder-female.svg",
+    imageFit: "object-contain p-8",
+    imageAlt: "Nayab Arif, SEO Specialist",
+    bio: "SEO specialist focused on local search visibility — keyword research, on-page optimization, and Google Business Profile growth for client businesses.",
+    expertise: ["SEO Strategy", "Local SEO", "On-Page SEO"],
+  },
 ];
 
 function TeamCard({
   member,
   mobile = false,
 }: {
-  member: (typeof teamMembers)[number];
+  member: TeamMember;
   mobile?: boolean;
 }) {
   return (
@@ -61,7 +82,7 @@ function TeamCard({
       <div className="relative w-full overflow-hidden bg-zinc-100 aspect-[4/5] dark:bg-[var(--luxe-navy)]">
         <Image
           src={member.image}
-          alt={member.name}
+          alt={member.imageAlt ?? member.name}
           fill
           className={cn(
             "transition-transform duration-500 group-hover:scale-[1.04]",
